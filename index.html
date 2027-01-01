@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="apple-mobile-web-app-title" content="لمسات" />
+    <meta name="application-name" content="لمسات" />
+    <link rel="canonical" href="https://alspeaa.github.io/lamasat/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="لمسات" />
+    <meta property="og:title" content="لمسات" />
+    <meta property="og:locale" content="ar_JO" />
+    <meta
+      property="og:description"
+      content="ثمانية عطور، لكلّ منها حكاية. حرّك الزجاجة واكتشف نوتاتها وصمّم هديتك."
+    />
+    <meta property="og:url" content="https://alspeaa.github.io/lamasat/" />
+    <meta property="og:image" content="https://alspeaa.github.io/lamasat/lamasat.jpg" />
+    <meta property="og:image:alt" content="كوكو مادموزيل من مجموعة لمسات" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7d5d0" />
+    <title>لمسات</title>
+    <meta
+      name="description"
+      content="تصفّح عطور لمسات، تعرّف إلى نوتاتها، وصمّم زجاجة باسمك. اكتشف الهدايا والإكسسوارات في سحاب، عمّان."
+    />
+    <link rel="preload" href="scene-0.webp" as="image" />
+    <link rel="preload" href="perfume-0.webp" as="image" />
+    <link rel="preload" href="amiri-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="shop.css" />
+
+    <link rel="stylesheet" href="boutique.css" />
+    <link rel="stylesheet" href="wrap.css" />
+    <link rel="stylesheet" href="atelier.css" />
+  </head>
+  <body data-sample>
+    <header id="topbar">
+      <a class="brand" href="#home" aria-label="لمسات، الرئيسية"
+        >لمسات<svg class="signature" viewBox="0 0 94 18" aria-hidden="true">
+          <path d="M1 12Q20 12 32 11M62 11Q74 12 93 12" opacity=".62" />
+          <path
+            d="M47 16 Q39 10 47 1Q55 10 47 16ZM47 16Q36 16 35 6Q44 6 47 16ZM47 16Q58 16 59 6Q50 6 47 16Z"
+          /></svg
+      ></a>
+      <nav id="navigation" aria-label="روابط المتجر">
+        <a href="#home" class="on">الرئيسية</a>
+        <a href="#collection">العطور</a>
+        <a href="#boutique" onclick="filterGroup('الكل')">الإكسسوارات</a>
+        <a href="#boutique" onclick="filterGroup('هدايا')">الهدايا</a>
+        <a href="#custom" onclick="designBottle();return false">صمّم زجاجتك</a>
+        <a href="#location">تواصل معنا</a>
+      </nav>
+      <div class="actions">
+        <button onclick="findPerfume()" aria-label="بحث" title="بحث"><i data-i="search"></i></button>
+        <button onclick="favorites()" class="loves" aria-label="المفضلة" title="المفضلة">
+          <i data-i="heart"></i>
+        </button>
+        <button class="bag" onclick="cart()" aria-label="سلة المشتريات" title="سلة المشتريات">
+          <i data-i="bag"></i><b id="qty">0</b>
+        </button>
+        <button id="menu" aria-label="القائمة" aria-expanded="false" aria-controls="navigation">
+          <i data-i="menu"></i>
+        </button>
+      </div>
+    </header>
+    <p id="emptyMsg">لا توجد عطور متاحة حاليًا</p>
+    <main id="home" aria-label="عرض العطور" aria-roledescription="عرض شرائح">
+      <div id="backdrop" aria-hidden="true"></div>
+      <canvas id="atmosphere" aria-hidden="true"></canvas>
+      <div class="exhibit">
+        <div class="copy">
+          <div id="maker" class="eyebrow"></div>
+          <h1 id="title" aria-live="off"></h1>
+          <div class="latin" id="latin" lang="en" dir="ltr"></div>
+          <p id="desc"></p>
+          <div class="offer">
+            <span id="price"></span>
+            <button class="volume" onclick="detailsFor()" aria-label="تغيير الحجم ونوع العطر">
+              <span id="size"></span><i data-i="down"></i>
+            </button>
+          </div>
+          <div class="buy">
+            <button class="primary" onclick="add()"><i data-i="bag"></i>أضف إلى السلة</button>
+            <button class="outline" onclick="detailsFor()">تفاصيل العطر</button>
+            <button
+              class="saveHeart circle"
+              data-save="hero"
+              onclick="like(index)"
+              aria-label="حفظ في المفضلة"
+            >
+              <i data-i="heart"></i>
+            </button>
+          </div>
+        </div>
+        <div id="stage" dir="ltr">
+          <div id="glow"></div>
+          <div id="entrance">
+            <div id="float">
+              <img id="heroImage" draggable="false" alt="" fetchpriority="high" />
+              <canvas width="960" height="960" id="view" hidden></canvas>
+            </div>
+          </div>
+          <button id="spin" title="تدوير الزجاجة" aria-label="تدوير الزجاجة 360 درجة" onclick="spin()">
+            <span>360°</span>
+            <svg viewBox="0 0 54 21" aria-hidden="true">
+              <path d="M8 3C-5 8 5 16 27 16S59 8 46 3M22 11l6 5-6 4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="console" dir="ltr">
+        <div class="arrows">
+          <button class="circle" aria-label="التالي" title="التالي" onclick="stepSlide(1)">
+            <i data-i="left"></i>
+          </button>
+          <button class="circle" aria-label="السابق" title="السابق" onclick="stepSlide(-1)">
+            <i data-i="right"></i>
+          </button>
+        </div>
+        <div class="previews" dir="rtl" aria-label="اختيار العطر"></div>
+        <div class="playback">
+          <div class="meter" dir="ltr">
+            <strong id="slideNo">01</strong>
+            <div id="timeline"><div></div></div>
+            <span id="total">08</span>
+          </div>
+          <button class="circle" id="autoplay" aria-label="إيقاف العرض مؤقتًا" onclick="toggleDeck()">
+            <i data-i="pause"></i>
+          </button>
+          <button id="expand" aria-label="ملء الشاشة" title="ملء الشاشة" onclick="present()">
+            <i data-i="expand"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+    <section id="collection">
+      <div class="kicker" dir="ltr">LA COLLECTION</div>
+      <h2>مجموعة العطور</h2>
+      <div class="filters" id="perfumeFilters" aria-label="التصنيف"></div>
+      <div id="cards"></div>
+    </section>
+    <section id="boutique">
+      <div class="kicker" dir="ltr">LA BOUTIQUE</div>
+      <h2>إكسسوارات وهدايا</h2>
+      <div class="filters" id="families"></div>
+      <div class="controls">
+        <input
+          id="filterText"
+          aria-label="ابحث عن قطعة"
+          type="search"
+          placeholder="ابحث عن قطعة"
+          oninput="listExtras()"
+        />
+        <select aria-label="ترتيب الأسعار" id="sortBy" onchange="listExtras()">
+          <option>الترتيب الأصلي</option>
+          <option>الأقل سعرًا</option>
+          <option>الأعلى سعرًا</option>
+        </select>
+      </div>
+      <div id="extraGrid"></div>
+    </section>
+    <footer id="location">
+      <strong>لمسات</strong>
+      <address>عمّان، سحاب، دوار الشهد، مقابل محامص كابولي</address>
+      <div>
+        <a
+          href="https://www.google.com/maps/search/?api=1&amp;query=سحاب+دوار+الشهد"
+          target="_blank"
+          rel="noopener noreferrer"
+          >الموقع على خرائط Google</a
+        ><a href="https://wa.me/962775788511" target="_blank" rel="noopener noreferrer">واتساب المحل</a
+        ><a dir="ltr" href="tel:+962775788511">077 578 8511</a>
+      </div>
+    </footer>
+    <dialog id="details" aria-labelledby="noteName">
+      <div class="row">
+        <h2 id="noteName"></h2>
+        <button class="circle" aria-label="إغلاق" onclick="document.getElementById('details').close()">
+          <i data-i="close"></i>
+        </button>
+      </div>
+      <div class="detailLayout">
+        <div id="detailArt"></div>
+        <div class="detailInfo">
+          <div id="detailBrand"></div>
+          <h3>نوتات العطر</h3>
+          <div id="layers"></div>
+          <div id="options"></div>
+          <button class="primary" onclick="add()">
+            <i data-i="bag"></i>أضف إلى السلة <span id="detailPrice"></span>
+          </button>
+          <button class="textButton" onclick="designBottle()"><i data-i="pen"></i>صمّم زجاجتك</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="modal" aria-labelledby="head">
+      <div class="row">
+        <h2 id="head"></h2>
+        <button class="circle" aria-label="إغلاق" onclick="modal.close()"><i data-i="close"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <article id="paper"></article>
+    <script src="catalog.js"></script>
+    <script src="presentation.js"></script>
+    <script src="shop.js"></script>
+    <script src="lookup.js"></script>
+    <script src="boutique.js"></script>
+    <script src="wrap.js"></script>
+    <script src="app.js"></script>
+    <script src="motion.js"></script>
+    <script src="deck.js"></script>
+    <script src="flacon.js"></script>
+    <script type="module" src="studio.js"></script>
+  </body>
+</html>

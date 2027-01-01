@@ -1,0 +1,490 @@
+#paper {
+  display: none;
+}
+#shop {
+  max-width: 105px;
+  overflow: hidden;
+  font-weight: bold;
+  color: var(--wine);
+}
+.copy {
+  padding-block: 32px;
+}
+h1 {
+  font-size: clamp(3rem, 5vw, 6rem);
+  overflow-wrap: anywhere;
+}
+.copy p {
+  margin: 1.2em 0;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+}
+.copy .row {
+  padding-top: 15px;
+}
+.buy {
+  margin-top: 18px;
+}
+#options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+#options div {
+  display: flex;
+  gap: 3px;
+  background: #ffffff75;
+  border: 1px solid #71334426;
+  border-radius: 24px;
+  padding: 4px;
+}
+#options button {
+  padding: 8px 12px;
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: bold;
+}
+#options .chosen {
+  background: var(--wine);
+  color: white;
+}
+#aromas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+#aromas span {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  color: var(--wine);
+  font-weight: bold;
+  font-size: 15px;
+  animation: reveal 0.8s both;
+}
+#aromas svg {
+  width: clamp(54px, 7vw, 120px);
+  height: auto;
+  stroke: currentColor;
+  fill: color-mix(in srgb, currentColor 13%, transparent);
+  transform: rotate(var(--r));
+  opacity: 0.57;
+  stroke-width: 1;
+}
+#aromas span:nth-child(1) {
+  top: 15%;
+  left: 16%;
+}
+#aromas span:nth-child(2) {
+  top: 24%;
+  right: 10%;
+  animation-delay: 0.12s;
+}
+#aromas span:nth-child(3) {
+  bottom: 32%;
+  left: 12%;
+  animation-delay: 0.22s;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.petal {
+  display: none;
+}
+.arch {
+  background:
+    radial-gradient(ellipse at 54% 34%, #fffbefa6, transparent 60%),
+    linear-gradient(125deg, #fff4, transparent 45%, #371d2e26), var(--tone);
+}
+#cards {
+  grid-template-columns: repeat(4, 1fr);
+}
+.dots {
+  max-width: 190px;
+  overflow: auto;
+  padding: 8px;
+}
+.dots button {
+  flex: none;
+}
+dialog select,
+dialog input {
+  margin-bottom: 14px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #bc9191;
+  color: inherit;
+  font: inherit;
+  background: white;
+}
+input[type='color'] {
+  height: 46px;
+  padding: 4px;
+}
+.rates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.rates input {
+  min-width: 0;
+}
+summary {
+  padding: 18px 0;
+  cursor: pointer;
+  font-weight: bold;
+}
+dialog button {
+  line-height: 1.6;
+}
+dialog .item {
+  width: 100%;
+}
+@media (max-width: 1050px) {
+  nav {
+    gap: 12px;
+  }
+  .actions {
+    gap: 15px;
+  }
+  #aromas span:nth-child(3) {
+    left: 5%;
+  }
+  #aromas span:nth-child(2) {
+    right: 4%;
+  }
+  #cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  #options {
+    justify-content: center;
+    gap: 6px;
+    margin: 12px auto;
+  }
+  #options button {
+    padding: 7px 8px;
+    font-size: 14px;
+  }
+  .copy {
+    padding-block: 12px;
+  }
+  .copy p {
+    margin: 10px auto;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 9vw, 3.5rem);
+  }
+  #aromas span {
+    font-size: 12px;
+  }
+  #aromas span:nth-child(1) {
+    left: 20%;
+    top: 12%;
+  }
+  #aromas span:nth-child(3) {
+    left: 6%;
+    bottom: 30%;
+  }
+  #aromas span:nth-child(2) {
+    right: 8%;
+    top: 15%;
+  }
+  #aromas svg {
+    width: 42px;
+  }
+  .pager {
+    width: 97%;
+  }
+  #cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #cards button {
+    min-width: 0;
+  }
+  .dots {
+    gap: 13px;
+  }
+  #shop {
+    max-width: 70px;
+  }
+  #model {
+    touch-action: pan-y;
+  }
+  .actions {
+    gap: 17px;
+  }
+}
+@media print {
+  body > *:not(#paper),
+  dialog,
+  dialog::backdrop {
+    display: none !important;
+  }
+  #paper {
+    display: block !important;
+    font:
+      14px T,
+      Arial;
+    color: black;
+    width: 72mm;
+    margin: auto;
+    overflow-wrap: anywhere;
+  }
+  #paper h2 {
+    font-size: 25px;
+  }
+  #paper .item {
+    break-inside: avoid;
+    padding: 10px 0;
+    border-bottom: 1px dashed black;
+  }
+  @page {
+    margin: 4mm;
+  }
+}
+.wide {
+  width: 100%;
+  margin: 12px 0 20px;
+}
+.showline {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+#playDeck {
+  font-weight: bold;
+  font-size: 0.92rem;
+  color: var(--wine);
+  padding: 8px 14px;
+  border: 1px solid #986b6040;
+  border-radius: 25px;
+  background: #ffffff75;
+}
+#playDeck[aria-pressed='true'] {
+  background: var(--wine);
+  color: white;
+}
+#meter {
+  position: absolute;
+  bottom: 36px;
+  left: 9%;
+  font: 14px Georgia;
+  letter-spacing: 2px;
+  color: var(--wine);
+}
+.playing:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--wine);
+  transform-origin: left;
+  animation: progress 6.5s linear infinite;
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+#stage {
+  perspective: 1100px;
+}
+.dots {
+  scrollbar-width: none;
+}
+#modal:has(#editor) {
+  width: min(620px, 96vw);
+}
+#editor input {
+  max-width: 100%;
+}
+.rates {
+  direction: rtl;
+  gap: 12px;
+}
+#editor .rates label {
+  min-width: 0;
+}
+@media (max-width: 1000px) {
+  #meter {
+    left: 3%;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 760px) {
+  .showline {
+    justify-content: center;
+    gap: 8px;
+  }
+  .showline .eyebrow:before,
+  .showline .eyebrow:after {
+    display: none;
+  }
+  #playDeck {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  #meter {
+    bottom: 11px;
+    left: 5%;
+  }
+  #aromas span {
+    max-width: 80px;
+  }
+  .rates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#emptyMsg,
+.emptyStore main,
+.emptyStore section,
+.emptyStore nav,
+.dots button[hidden] {
+  display: none;
+}
+.emptyStore #emptyMsg {
+  display: block;
+  margin: 20vh auto;
+  text-align: center;
+}
+#shop {
+  white-space: nowrap;
+  max-width: none;
+}
+#assistantBox {
+  background: #f6e9e5;
+  padding: 16px;
+  border-radius: 16px;
+  margin: 0 0 20px;
+}
+#assistantBox label {
+  font-weight: bold;
+}
+.lookupLine {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+  align-items: center;
+}
+.lookupLine input {
+  margin: 0;
+  min-width: 0;
+}
+.lookupLine .primary {
+  margin: 0;
+  padding: 10px 16px;
+  min-height: 46px;
+  width: auto;
+  flex: none;
+}
+#hits {
+  line-height: 1.6;
+  max-height: 230px;
+  overflow: auto;
+  color: #66424a;
+}
+#hits button {
+  width: 100%;
+  padding: 10px 0;
+  border-bottom: 1px solid #61263a22;
+  text-align: right;
+}
+#hits button:hover {
+  color: #792138;
+  background: #fff8;
+}
+#bottlePreview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  margin: 10px auto;
+  padding: 10px;
+  gap: 12px;
+  font: bold 24px A;
+}
+#bottlePreview canvas {
+  width: 115px;
+  cursor: default;
+}
+#bottlePreview span {
+  overflow-wrap: anywhere;
+}
+#editor h3 {
+  margin: 10px 0;
+}
+@media (max-width: 520px) {
+  .lookupLine {
+    flex-wrap: wrap;
+  }
+  .lookupLine .primary {
+    width: 100%;
+  }
+  #modal:has(#editor) {
+    padding: 16px;
+  }
+}
+#modal:has(#editor) {
+  width: min(480px, 96vw);
+}
+#tint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+#tint canvas {
+  width: 34%;
+  cursor: default;
+}
+#tint > div {
+  flex: 1;
+}
+#swatches {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#swatches button {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+#priceGrid {
+  display: grid;
+  grid-template-columns: 0.75fr 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+  margin: 8px 0;
+}
+#priceGrid input {
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  padding: 9px 3px;
+}
+#editor small {
+  color: #71434d;
+}

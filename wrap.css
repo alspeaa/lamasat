@@ -1,0 +1,57 @@
+#wrapBox:not(:empty) {
+  background: #f8eee8;
+  padding: 16px;
+  border-radius: 16px;
+  margin-top: 14px;
+}
+#wrapToggle {
+  font-weight: bold;
+  color: var(--wine);
+}
+.wrapList {
+  display: flex;
+  gap: 9px;
+  margin: 15px 0;
+  overflow: auto;
+  padding: 3px;
+}
+.wrapList button {
+  display: grid;
+  gap: 4px;
+  flex: 0 0 47%;
+  background: #fffaf6;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  padding: 8px;
+  font-size: 14px;
+}
+.wrapList button[aria-pressed='true'] {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 1px var(--wine);
+}
+.wrapList .piece {
+  width: 100%;
+  border-radius: 9px;
+}
+.wrapFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.75fr;
+  gap: 6px;
+}
+.wrapFields input,
+.wrapFields select {
+  min-width: 0;
+  margin: 4px 0;
+  padding: 8px 4px;
+  height: 42px;
+}
+#wrapBox .row {
+  justify-content: space-between;
+  gap: 4px;
+}
+#wrapBox label {
+  min-width: 0;
+}
+#checkout > p {
+  margin: 12px 0;
+}
